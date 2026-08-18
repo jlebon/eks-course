@@ -153,9 +153,9 @@
     <td><code>/usr/bin/containerd</code></td>
   </tr>
   <tr>
-    <td><code>aws-iam-authenticator</code></td>
-    <td>Authenticates kubelet to the EKS API using the node's IAM role</td>
-    <td><code>/usr/local/bin/aws-iam-authenticator</code></td>
+    <td><code>aws</code> CLI</td>
+    <td>Authenticates kubelet to the EKS API using the node's IAM role (via <code>aws eks get-token</code>)</td>
+    <td><code>/usr/bin/aws</code></td>
   </tr>
   <tr>
     <td>CNI plugins</td>
@@ -437,7 +437,7 @@ nodeGroups:
   <strong>🔧 Connecting the dots</strong>
   <p style="margin-bottom: 0.5rem;">Your bootc container image → AMI must satisfy this contract:</p>
   <ol style="margin-bottom: 0;">
-    <li><strong>Bake in the binaries:</strong> kubelet, containerd, aws-iam-authenticator, CNI plugins, ECR credential provider, iptables</li>
+    <li><strong>Bake in the binaries:</strong> kubelet, containerd, AWS CLI (<code>aws eks get-token</code>), CNI plugins, ECR credential provider, iptables</li>
     <li><strong>Bake in a bootstrap mechanism:</strong> Either include <code>nodeadm</code> and wire it into systemd (like AL2023), or build your own mechanism that reads the 4 cluster parameters and configures + starts kubelet</li>
     <li><strong>Accept cluster params at boot:</strong> Via user data (EC2 IMDS) containing a <code>NodeConfig</code> YAML, or via another mechanism</li>
     <li><strong>Deploy as self-managed node group:</strong> Use eksctl's <code>nodeGroups</code> (not <code>managedNodeGroups</code>) with <code>ami: &lt;your-ami-id&gt;</code>. Set <code>amiFamily: AmazonLinux2023</code> if your bootc image uses <code>nodeadm</code></li>

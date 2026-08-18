@@ -36,7 +36,7 @@
   <tr><th>Binary</th><th>Purpose</th><th>Reference path</th></tr>
   <tr><td><code>kubelet</code></td><td>Node agent — registers with API server, runs pods</td><td><code>/usr/bin/kubelet</code></td></tr>
   <tr><td><code>containerd</code></td><td>Container runtime</td><td><code>/usr/bin/containerd</code></td></tr>
-  <tr><td><code>aws-iam-authenticator</code></td><td>IAM-based auth to the K8s API</td><td><code>/usr/local/bin/aws-iam-authenticator</code></td></tr>
+  <tr><td><code>aws</code> CLI</td><td>IAM-based auth to the K8s API (via <code>aws eks get-token</code>)</td><td><code>/usr/bin/aws</code></td></tr>
   <tr><td>CNI plugins</td><td>Pod networking</td><td><code>/opt/cni/bin/</code></td></tr>
   <tr><td><code>ecr-credential-provider</code></td><td>ECR image pull auth</td><td><code>/etc/eks/image-credential-provider/</code></td></tr>
   <tr><td><code>iptables</code></td><td>kube-proxy networking rules</td><td><code>/usr/sbin/iptables</code></td></tr>
