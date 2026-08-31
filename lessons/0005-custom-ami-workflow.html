@@ -489,7 +489,7 @@ aws ssm start-session --target "$INSTANCE_ID"
   </tr>
   <tr>
     <td>kubelet starts but gets <code>Unauthorized</code></td>
-    <td>Node IAM role not authorized (missing access entry) or <code>aws-iam-authenticator</code> missing</td>
+    <td>Node IAM role not authorized (missing access entry) or AWS CLI missing (kubelet uses <code>aws eks get-token</code>)</td>
     <td><code>journalctl -u kubelet</code> — look for 401/403; check <code>aws eks list-access-entries</code></td>
   </tr>
   <tr>
